@@ -71,13 +71,12 @@
           <p class="notice small" id="steam-soon" style="margin-top:1.25rem">The Steam page isn't up yet. Join the Discord to hear the moment it goes live.</p>
         </div>
         <figure class="video-wrap" style="margin:0">
-          <!-- VIDEO SLOT: the colony clip returns here when the final end-shot render is ready (see tools/encode_video.py). -->
-          <picture>
-            <source type="image/avif" srcset="/assets/img/colony-video-poster-1280.avif">
-            <source type="image/webp" srcset="/assets/img/colony-video-poster-1280.webp">
-            <img class="media-frame" src="/assets/img/colony-video-poster-1280.jpg" width="1280" height="720" loading="lazy"
-                 alt="The Ant Captain and blue worker ants on a dirt lane outside their walled colony at dusk, under a lilac sky.">
-          </picture>
+          <video class="media-frame" id="colony-video" controls muted loop playsinline preload="metadata"
+                 poster="/assets/img/colony-video-poster-1280.jpg" width="1280" height="720"
+                 aria-describedby="video-desc">
+            <source src="/assets/video/colony-1280.mp4" type="video/mp4">
+          </video>
+          <figcaption id="video-desc" class="small" style="margin-top:.6rem;color:var(--muted)">A 12-second look at the colony at dusk: the Ant Captain walks out along a dirt lane with blue worker ants. No sound.</figcaption>
         </figure>
       </div>
     </section>
@@ -207,5 +206,14 @@
     </div>
   </footer>
 
+  <script>
+    // Autoplay the muted colony clip, except for readers who ask for reduced motion.
+    (function () {
+      var v = document.getElementById("colony-video");
+      if (!v) return;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce) { v.play().catch(function () {}); }
+    })();
+  </script>
 </body>
 </html>

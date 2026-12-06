@@ -12,6 +12,7 @@ contact/                 Contact and support
 assets/css/site.css      All the styles
 assets/fonts/            Fredoka (SIL Open Font License; the licence file is next to the fonts)
 assets/img/              Optimised images (AVIF, WebP and JPEG/PNG)
+assets/video/            The 12 s colony clip (muted, 720p)
 CNAME                    The custom domain: rubbishgames.com.au
 .nojekyll                Tells GitHub Pages to serve the files as they are
 tools/                   One-off scripts that made the images and video (not needed to run the site)
@@ -143,7 +144,7 @@ Edit the files, then commit and push (GitHub Desktop: **Commit to main**, then *
 
 ### Images and video
 
-The colony video is on hold until the final end-shot render. To add it: run `tools/encode_video.py` on the new frames (it writes `assets/video/colony-1280.mp4`), then replace the `VIDEO SLOT` figure on the game page with a `<video controls muted loop playsinline>` element.
+The colony clip on the game page is `assets/video/colony-1280.mp4`. To replace it, run `tools/encode_video.py` on new frames with Blender (the command is at the top of the script) and update the poster in `tools/build_images.py`.
 
 
 `tools/build_images.py` (Python with Pillow) and `tools/encode_video.py` (run by Blender) made the files in `assets/`. They read the art in `..\TinyConquerors_Art` and never change it.
