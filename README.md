@@ -4,7 +4,8 @@ The Rubbish Games studio website: plain HTML and CSS, hosted on GitHub Pages. No
 
 ```
 index.html               Home
-tiny-conquerors/         The game page
+games/                   The studio's games, one card each (add a card for a new game)
+tiny-conquerors/         The Tiny Conquerors page
 about/                   About the studio
 press/                   Press kit (starter)
 contact/                 Contact and support
@@ -12,7 +13,7 @@ contact/                 Contact and support
 assets/css/site.css      All the styles
 assets/fonts/            Fredoka (SIL Open Font License; the licence file is next to the fonts)
 assets/img/              Optimised images (AVIF, WebP and JPEG/PNG)
-assets/video/            The 12 s colony clip (muted, 720p)
+assets/video/            The 12 s colony clip with sound (720p, starts muted)
 CNAME                    The custom domain: rubbishgames.com.au
 .nojekyll                Tells GitHub Pages to serve the files as they are
 tools/                   One-off scripts that made the images and video (not needed to run the site)
@@ -138,13 +139,13 @@ Edit the files, then commit and push (GitHub Desktop: **Commit to main**, then *
 
 ### When the Steam page is live
 
-1. In `index.html` and `tiny-conquerors/index.html`, find the **Wishlist on Steam** buttons and change their `href` to the store link (`https://store.steampowered.com/app/APP-ID/`).
+1. In `index.html`, `games/index.html` and `tiny-conquerors/index.html`, find the **Wishlist on Steam** buttons and change their `href` to the store link (`https://store.steampowered.com/app/APP-ID/`).
 2. Delete the `<span class="soon">soon</span>` inside each, and the "The Steam page isn't up yet" notice on the game page.
 3. Keep the Steam button text-only: Valve's branding rules say the Steam logo must stand alone, not combined with words (PLAN.md section 4). The Discord buttons already carry Discord's official symbol, unaltered.
 
 ### Images and video
 
-The colony clip on the game page is `assets/video/colony-1280.mp4`. To replace it, run `tools/encode_video.py` on new frames with Blender (the command is at the top of the script) and update the poster in `tools/build_images.py`.
+The colony clip on the game page is `assets/video/colony-trailer-1280.mp4` (with sound; it autoplays muted). To replace it with a new finished MP4, run `tools/encode_clip_with_sound.py` with Blender (the command is at the top of the script), then save a 1280x720 still as `assets/img/colony-trailer-poster-1280.jpg` (plus `.webp` and `.avif`). For a folder of frames with no sound, use `tools/encode_video.py`.
 
 
 `tools/build_images.py` (Python with Pillow) and `tools/encode_video.py` (run by Blender) made the files in `assets/`. They read the art in `..\TinyConquerors_Art` and never change it.

@@ -30,7 +30,6 @@ PHOTOS = {
     # gameplay: the full 4K frames are wide; crop to the action (16:9 crops)
     "gameplay-lines-meet": (SHOTS / "K1_lines_meet_clean.png", (400, 200, 2960, 1640), [800, 1600]),
     "gameplay-meadow-fight": (SHOTS / "meadow_meadow_fight_clean.png", (1120, 566, 2720, 1466), [800, 1600]),
-    "colony-video-poster": (ART / "marketing" / "endshot" / "endshot_still_landscape_3840x2160.png", None, [1280]),
 }
 
 

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rubbish Games: small games about small creatures</title>
-  <meta name="description" content="Rubbish Games is a small indie studio in Australia. Our first game, Tiny Conquerors, is a low-poly real-time strategy game about bugs, coming 2027.">
+  <title>Rubbish Games: small, friendly games about small creatures</title>
+  <meta name="description" content="Rubbish Games is a one-person indie studio in Australia making small, friendly games about small creatures. Our first game, Tiny Conquerors, is coming 2027.">
   <link rel="canonical" href="https://rubbishgames.com.au/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rubbish Games">
   <meta property="og:title" content="Rubbish Games">
-  <meta property="og:description" content="Home of Tiny Conquerors, a low-poly bug RTS. Coming 2027.">
+  <meta property="og:description" content="A one-person indie studio in Australia making small, friendly games about small creatures.">
   <meta property="og:url" content="https://rubbishgames.com.au/">
   <meta property="og:image" content="https://rubbishgames.com.au/assets/img/og-card.jpg">
   <meta property="og:image:alt" content="The Tiny Conquerors logo over a blue ant colony in a sunny low-poly garden.">
@@ -30,7 +30,7 @@
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="/" aria-current="page">Home</a></li>
-          <li><a href="/tiny-conquerors/">Tiny Conquerors</a></li>
+          <li><a href="/games/">Games</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/press/">Press</a></li>
           <li><a href="/contact/">Contact</a></li>
@@ -40,43 +40,48 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <picture>
-        <source type="image/avif" srcset="/assets/img/hero-colony-wide-960.avif 960w, /assets/img/hero-colony-wide-1600.avif 1600w, /assets/img/hero-colony-wide-2400.avif 2400w" sizes="100vw">
-        <source type="image/webp" srcset="/assets/img/hero-colony-wide-960.webp 960w, /assets/img/hero-colony-wide-1600.webp 1600w, /assets/img/hero-colony-wide-2400.webp 2400w" sizes="100vw">
-        <img src="/assets/img/hero-colony-wide-1600.jpg" srcset="/assets/img/hero-colony-wide-960.jpg 960w, /assets/img/hero-colony-wide-1600.jpg 1600w, /assets/img/hero-colony-wide-2400.jpg 2400w" sizes="100vw"
-             width="1600" height="900" fetchpriority="high"
-             alt="The Ant Captain stands with a spear and shield at the open gate of a walled ant colony, with watchtowers, blue-roofed huts and blue worker ants busy on a dirt lane under a sunny sky.">
-      </picture>
-      <div class="hero-content">
-        <h1 id="hero-title" class="visually-hidden">Tiny Conquerors, from Rubbish Games</h1>
-        <picture>
-          <source type="image/webp" srcset="/assets/img/tc-logo-480.webp 480w, /assets/img/tc-logo-960.webp 960w" sizes="(min-width: 640px) 480px, 78vw">
-          <img class="hero-logo" src="/assets/img/tc-logo-480.png" srcset="/assets/img/tc-logo-480.png 480w, /assets/img/tc-logo-960.png 960w" sizes="(min-width: 640px) 480px, 78vw" width="480" height="257" alt="Tiny Conquerors">
-        </picture>
-        <p class="hero-tag">Coming 2027</p>
+    <section class="studio-hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title">Rubbish Games</h1>
+        <p class="studio-hero-tag">Small, friendly games about small creatures.</p>
+        <p class="lede">A brand-new, one-person indie studio in Australia, run by Lucille.</p>
+        <div class="btn-row">
+          <a class="btn" href="/games/">Our games</a>
+          <a class="btn leaf" href="https://discord.gg/zpV9b4gEKd" rel="noopener"><img class="btn-icon" src="/assets/img/brand/discord-symbol-black.svg" alt="" width="24" height="18">Join the Discord</a>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="game-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="game-title">A backyard RTS about bugs</h2>
-          <p class="lede">Down in the grass, the larder is empty and the colony is hungry. Tiny Conquerors is a low-poly real-time strategy game played at the scale of a garden, where a twig is a timber, a leaf is a meal and a sugar cube is treasure.</p>
-          <p>Grow your anthill through four ages, raise an army of tiny conquerors, and lead the Ant Captain through a campaign of a tutorial and eight missions, or take on the computer in skirmish on seven maps.</p>
-          <div class="btn-row">
-            <a class="btn" href="/tiny-conquerors/">Meet the colony</a>
-            <a class="btn plain" href="/tiny-conquerors/#wishlist">Wishlist on Steam <span class="soon">soon</span></a>
-          </div>
-        </div>
-        <figure class="captain-figure">
-          <picture>
-            <source type="image/webp" srcset="/assets/img/captain-cutout-360.webp 360w, /assets/img/captain-cutout-720.webp 720w" sizes="(min-width: 720px) 360px, 70vw">
-            <img src="/assets/img/captain-cutout-360.png" srcset="/assets/img/captain-cutout-360.png 360w, /assets/img/captain-cutout-720.png 720w" sizes="(min-width: 720px) 360px, 70vw"
-                 width="360" height="658" loading="lazy"
-                 alt="The Ant Captain: a round blue ant in a leather helmet with a spear and a wooden shield.">
-          </picture>
-        </figure>
+    <section class="section" aria-labelledby="games-title">
+      <div class="wrap">
+        <h2 id="games-title">Our games</h2>
+        <ul class="game-list">
+          <li>
+            <article class="card game-card" aria-labelledby="tc-title">
+              <a class="game-card-art" href="/tiny-conquerors/" tabindex="-1" aria-hidden="true">
+                <picture>
+                  <source type="image/avif" srcset="/assets/img/hero-colony-800.avif 800w, /assets/img/hero-colony-1600.avif 1600w" sizes="(min-width: 720px) 560px, 100vw">
+                  <source type="image/webp" srcset="/assets/img/hero-colony-800.webp 800w, /assets/img/hero-colony-1600.webp 1600w" sizes="(min-width: 720px) 560px, 100vw">
+                  <img src="/assets/img/hero-colony-800.jpg" srcset="/assets/img/hero-colony-800.jpg 800w, /assets/img/hero-colony-1600.jpg 1600w" sizes="(min-width: 720px) 560px, 100vw"
+                       width="800" height="450" alt="">
+                </picture>
+              </a>
+              <div class="game-card-body">
+                <h3 id="tc-title"><a href="/tiny-conquerors/">Tiny Conquerors</a></h3>
+                <ul class="tags" aria-label="Status">
+                  <li>Coming 2027</li>
+                  <li>PC</li>
+                  <li>In beta testing now</li>
+                </ul>
+                <p>Our first game: a low-poly real-time strategy game about a colony of ants in a backyard, where a twig is a timber, a leaf is a meal and a sugar cube is treasure.</p>
+                <div class="btn-row">
+                  <a class="btn" href="/tiny-conquerors/">See the game</a>
+                  <a class="btn plain" href="/tiny-conquerors/#steam-soon">Wishlist on Steam <span class="soon">soon</span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -84,11 +89,11 @@
 
     <section class="section" aria-labelledby="studio-title">
       <div class="wrap narrow">
-        <h2 id="studio-title">Hello from Rubbish Games</h2>
-        <p>Rubbish Games is a brand-new, one-person indie studio in Australia, run by Lucille, making small, friendly games about small creatures. Tiny Conquerors is the first.</p>
+        <h2 id="studio-title">About the studio</h2>
+        <p>Rubbish Games is Lucille, making games on their own in Australia. The Discord is the best place to follow along, chat with testers and hear news first.</p>
         <div class="btn-row">
-          <a class="btn leaf" href="https://discord.gg/zpV9b4gEKd" rel="noopener"><img class="btn-icon" src="/assets/img/brand/discord-symbol-black.svg" alt="" width="24" height="18">Join the Discord</a>
           <a class="btn plain" href="/about/">About the studio</a>
+          <a class="btn plain" href="/contact/">Contact and support</a>
         </div>
       </div>
     </section>
@@ -103,7 +108,7 @@
       </div>
       <nav aria-label="Footer">
         <ul>
-          <li><a href="/tiny-conquerors/">Tiny Conquerors</a></li>
+          <li><a href="/games/">Games</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/press/">Press kit</a></li>
           <li><a href="/contact/">Contact and support</a></li>

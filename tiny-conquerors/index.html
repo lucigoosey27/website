@@ -30,7 +30,7 @@
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/tiny-conquerors/" aria-current="page">Tiny Conquerors</a></li>
+          <li><a href="/games/" aria-current="true">Games</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/press/">Press</a></li>
           <li><a href="/contact/">Contact</a></li>
@@ -72,11 +72,11 @@
         </div>
         <figure class="video-wrap" style="margin:0">
           <video class="media-frame" id="colony-video" controls muted loop playsinline preload="metadata"
-                 poster="/assets/img/colony-video-poster-1280.jpg" width="1280" height="720"
+                 poster="/assets/img/colony-trailer-poster-1280.jpg" width="1280" height="720"
                  aria-describedby="video-desc">
-            <source src="/assets/video/colony-1280.mp4" type="video/mp4">
+            <source src="/assets/video/colony-trailer-1280.mp4" type="video/mp4">
           </video>
-          <figcaption id="video-desc" class="small" style="margin-top:.6rem;color:var(--muted)">A 12-second look at the colony at dusk: the Ant Captain walks out along a dirt lane with blue worker ants. No sound.</figcaption>
+          <figcaption id="video-desc" class="small" style="margin-top:.6rem;color:var(--muted)">A 12-second look at the colony at dusk: the Ant Captain walks out along a dirt lane with blue worker ants, then the logo: Coming 2027. It starts muted: turn the sound on in the controls.</figcaption>
         </figure>
       </div>
     </section>
@@ -192,7 +192,7 @@
       </div>
       <nav aria-label="Footer">
         <ul>
-          <li><a href="/tiny-conquerors/">Tiny Conquerors</a></li>
+          <li><a href="/games/">Games</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/press/">Press kit</a></li>
           <li><a href="/contact/">Contact and support</a></li>
@@ -207,7 +207,7 @@
   </footer>
 
   <script>
-    // Autoplay the muted colony clip, except for readers who ask for reduced motion.
+    // Autoplay the colony clip muted (browsers block autoplay with sound), except for readers who ask for reduced motion.
     (function () {
       var v = document.getElementById("colony-video");
       if (!v) return;

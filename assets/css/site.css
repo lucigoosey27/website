@@ -115,7 +115,7 @@ a:hover { text-decoration-thickness: 2px; }
   font-family: var(--head); font-weight: 500; color: var(--soil); text-decoration: none;
 }
 .site-nav a:hover { background: var(--honey-pale); }
-.site-nav a[aria-current="page"] { background: var(--leaf-pale); box-shadow: inset 0 0 0 2px var(--soil); }
+.site-nav a[aria-current] { background: var(--leaf-pale); box-shadow: inset 0 0 0 2px var(--soil); }
 
 /* ---------- Buttons ---------- */
 
@@ -204,6 +204,24 @@ a:hover { text-decoration-thickness: 2px; }
 
 .captain-figure { max-width: 360px; margin: 0 auto; }
 
+/* Studio intro (home) */
+.studio-hero { background: var(--honey-pale); border-bottom: var(--outline); padding-block: clamp(3rem, 10vw, 6rem); }
+.studio-hero h1 { font-size: clamp(2.75rem, 10vw, 5rem); margin-bottom: .2em; }
+.studio-hero-tag { font-family: var(--head); font-weight: 500; font-size: clamp(1.35rem, 4vw, 2rem); color: var(--soil); margin-bottom: .5em; }
+
+/* Games list */
+.game-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 2rem; }
+.game-card { display: grid; gap: 1.25rem; padding: 1rem; }
+.game-card-art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: var(--outline); border-radius: calc(var(--radius) - 6px); }
+.game-card h2, .game-card h3 { margin-bottom: .5rem; font-size: clamp(1.6rem, 4.5vw, 2.4rem); }
+.game-card :is(h2, h3) a { color: var(--soil); text-decoration: none; }
+.game-card :is(h2, h3) a:hover { text-decoration: underline; }
+.tags { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tags li {
+  font-family: var(--head); font-weight: 600; font-size: .9rem;
+  background: var(--honey-pale); border: 2px solid var(--soil); border-radius: 999px; padding: .15rem .7rem;
+}
+
 /* Fact sheet */
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.25rem; margin: 0; }
 .facts dt { font-family: var(--head); font-weight: 600; color: var(--soil); }
@@ -229,6 +247,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- Wider screens ---------- */
 
 @media (min-width: 720px) {
+  .game-card { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 1.25rem; }
   .gallery { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
   .split { grid-template-columns: 1.2fr 1fr; gap: 3rem; }
   .split.flip > :first-child { order: 2; }
