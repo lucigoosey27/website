@@ -1,0 +1,7 @@
+# Local only: review screenshots and Claude app preview settings
+_review/
+.claude/
+
+# Internal notes: they name unreleased game content, so they stay on this PC
+PLAN.md
+CHANGELOG.md
