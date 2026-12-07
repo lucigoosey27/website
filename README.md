@@ -9,6 +9,8 @@ tiny-conquerors/         The Tiny Conquerors page
 about/                   About the studio
 press/                   Press kit (starter)
 contact/                 Contact and support
+privacy/                 Privacy policy (draft: the studio to review)
+terms/                   Terms of use (draft: the studio to review)
 404.html                 "Page not found" (GitHub Pages serves it automatically)
 assets/css/site.css      All the styles
 assets/fonts/            Fredoka (SIL Open Font License; the licence file is next to the fonts)
