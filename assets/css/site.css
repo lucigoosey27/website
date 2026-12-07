@@ -198,6 +198,7 @@ a:hover { text-decoration-thickness: 2px; }
   border: var(--outline); border-radius: var(--radius); box-shadow: var(--shadow); background: #cfe3b8;
 }
 .gallery a { display: block; border-radius: var(--radius); }
+.loops-toggle { margin: 0 0 1.25rem; padding: .45rem 1rem; font-size: .95rem; }
 .gallery figcaption { font-size: .95rem; color: var(--muted); margin-top: .6rem; }
 
 .video-wrap { position: relative; }

@@ -99,18 +99,16 @@
     <section class="section" aria-labelledby="gallery-title">
       <div class="wrap">
         <h2 id="gallery-title">Pictures from the garden</h2>
-        <p class="small" style="color:var(--muted)">Select a picture to open it full size. Renders are made from the game's own models; gameplay shots are from the beta.</p>
+        <p class="small" style="color:var(--muted)">Select a picture to open it full size. Renders are made from the game's own models; gameplay clips are from the beta.</p>
+        <button class="btn plain loops-toggle" type="button" id="loops-toggle" aria-pressed="false" hidden>Pause the clips</button>
         <ul class="gallery">
           <li><figure>
-            <a href="/assets/img/gameplay-lines-meet-1600.jpg">
-              <picture>
-                <source type="image/avif" srcset="/assets/img/gameplay-lines-meet-800.avif 800w, /assets/img/gameplay-lines-meet-1600.avif 1600w" sizes="(min-width: 720px) 50vw, 100vw">
-                <source type="image/webp" srcset="/assets/img/gameplay-lines-meet-800.webp 800w, /assets/img/gameplay-lines-meet-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw">
-                <img src="/assets/img/gameplay-lines-meet-800.jpg" width="800" height="450" loading="lazy"
-                     alt="Gameplay: a blue army of beetles clashes with a red army on the grass beside a creek.">
-              </picture>
-            </a>
-            <figcaption>Gameplay: two armies meet by the creek.</figcaption>
+            <video class="media-frame gallery-loop" muted loop playsinline preload="metadata"
+                   poster="/assets/img/loop-battle-poster-1280.jpg" width="1280" height="720"
+                   aria-label="Gameplay clip: the blue colony's army, with beetle-pulled catapults, marches up a dirt road from its anthill and clashes with a band of green spear-carrying bugs.">
+              <source src="/assets/video/loop-battle-1280.mp4" type="video/mp4">
+            </video>
+            <figcaption>Gameplay: the colony marches out to fight.</figcaption>
           </figure></li>
           <li><figure>
             <a href="/assets/img/colony-from-above-1600.jpg">
@@ -135,14 +133,11 @@
             <figcaption>The Ant Captain meets a patrol.</figcaption>
           </figure></li>
           <li><figure>
-            <a href="/assets/img/gameplay-meadow-fight-1600.jpg">
-              <picture>
-                <source type="image/avif" srcset="/assets/img/gameplay-meadow-fight-800.avif 800w, /assets/img/gameplay-meadow-fight-1600.avif 1600w" sizes="(min-width: 720px) 50vw, 100vw">
-                <source type="image/webp" srcset="/assets/img/gameplay-meadow-fight-800.webp 800w, /assets/img/gameplay-meadow-fight-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw">
-                <img src="/assets/img/gameplay-meadow-fight-800.jpg" width="800" height="450" loading="lazy"
-                     alt="Gameplay: a crowd of blue and red bugs fights in a meadow while beetle-pulled catapults wait nearby.">
-              </picture>
-            </a>
+            <video class="media-frame gallery-loop" muted loop playsinline preload="metadata"
+                   poster="/assets/img/loop-meadow-poster-1280.jpg" width="1280" height="720"
+                   aria-label="Gameplay clip: a crowd of blue and red bugs brawls in a meadow while beetle-pulled catapults wait on either side.">
+              <source src="/assets/video/loop-meadow-1280.mp4" type="video/mp4">
+            </video>
             <figcaption>Gameplay: a scrap in the meadow.</figcaption>
           </figure></li>
           <li><figure>
@@ -215,6 +210,30 @@
       if (!v) return;
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!reduce) { v.play().catch(function () {}); }
+
+      // Gallery loops: play while on screen, unless the reader asks for reduced motion. One button pauses or plays them all.
+      var loops = Array.prototype.slice.call(document.querySelectorAll(".gallery-loop"));
+      var btn = document.getElementById("loops-toggle");
+      if (!loops.length || !btn) return;
+      var paused = reduce;
+      var visible = new Map();
+      function sync() {
+        loops.forEach(function (l) {
+          if (!paused && visible.get(l) !== false) { l.play().catch(function () {}); } else { l.pause(); }
+        });
+        btn.textContent = paused ? "Play the clips" : "Pause the clips";
+        btn.setAttribute("aria-pressed", paused ? "true" : "false");
+      }
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { visible.set(e.target, e.isIntersecting); });
+          sync();
+        });
+        loops.forEach(function (l) { io.observe(l); });
+      }
+      btn.hidden = false;
+      btn.addEventListener("click", function () { paused = !paused; sync(); });
+      sync();
     })();
   </script>
 </body>
