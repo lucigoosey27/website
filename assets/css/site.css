@@ -213,7 +213,13 @@ a:hover { text-decoration-thickness: 2px; }
 /* Games list */
 .game-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 2rem; }
 .game-card { display: grid; gap: 1.25rem; padding: 1rem; }
+.game-card-art { position: relative; display: block; }
 .game-card-art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: var(--outline); border-radius: calc(var(--radius) - 6px); }
+.game-card-art img.game-card-logo {
+  position: absolute; top: 5%; left: 50%; transform: translateX(-50%);
+  width: 50%; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0;
+  filter: drop-shadow(0 4px 0 rgba(59, 36, 23, .35));
+}
 .game-card h2, .game-card h3 { margin-bottom: .5rem; font-size: clamp(1.6rem, 4.5vw, 2.4rem); }
 .game-card :is(h2, h3) a { color: var(--soil); text-decoration: none; }
 .game-card :is(h2, h3) a:hover { text-decoration: underline; }
