@@ -48,7 +48,7 @@ body {
 
 img, video { max-width: 100%; height: auto; display: block; }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   font-family: var(--head);
   font-weight: 600;
   line-height: 1.15;
@@ -58,6 +58,7 @@ h1, h2, h3 {
 h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
 h2 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); }
 h3 { font-size: 1.3rem; }
+h4 { font-size: 1.1rem; }
 p { margin: 0 0 1em; }
 
 a { color: var(--blue); text-underline-offset: .15em; }
@@ -221,6 +222,12 @@ a:hover { text-decoration-thickness: 2px; }
   font-family: var(--head); font-weight: 600; font-size: .9rem;
   background: var(--honey-pale); border: 2px solid var(--soil); border-radius: 999px; padding: .15rem .7rem;
 }
+
+/* Press kits */
+.kit-list { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+.kit-eyebrow { font-family: var(--head); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; color: var(--muted); margin-bottom: .2rem; }
+.press-kit h3 { margin-top: 1.5rem; }
+.press-kit { scroll-margin-top: 1rem; }
 
 /* Fact sheet */
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.25rem; margin: 0; }
