@@ -7,6 +7,7 @@ index.html               Home
 games/                   The studio's games, one card each (add a card for a new game)
 tiny-conquerors/         The Tiny Conquerors page
 about/                   About the studio
+press/                   Press kits: facts and descriptions, no downloads
 contact/                 Contact and support
 privacy/                 Privacy policy (draft: the studio to review)
 terms/                   Terms of use (draft: the studio to review)
@@ -153,7 +154,7 @@ The Tiny Conquerors page keeps its own look: `site.css`, Fredoka and its own sha
 
 ### Images and video
 
-There is no press page, and pictures don't link to bigger copies (the studio doesn't want images taken from the site). Keep it that way when adding pictures.
+The press page has words only, and pictures don't link to bigger copies (the studio doesn't want images taken from the site). Keep it that way when adding pictures. The press kit's descriptions are the same words as the Tiny Conquerors page: if you change one, change both.
 
 The five clips in the Tiny Conquerors page's boxes (`assets/video/box-*.mp4`) are made by `tools/encode_box_clips.py` from the same captures as the itch.io page's GIFs; the two steps are at the top of the script.
 
