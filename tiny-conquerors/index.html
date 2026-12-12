@@ -85,27 +85,50 @@
     <section class="section alt" aria-labelledby="features-title">
       <div class="wrap">
         <h2 id="features-title">What's in the colony</h2>
+        <button class="btn plain loops-toggle" type="button" hidden>Pause the clips</button>
         <!-- Same words as the live itch.io page, rubbishgamesstudio.itch.io/tiny-conquerors (12 Dec 2026): keep the two in step. -->
         <div class="colony-grid">
           <div class="card">
             <h3>Grow your colony</h3>
+            <video class="box-clip loop-clip" muted loop playsinline preload="none" poster="/assets/img/box-grow-poster.jpg" width="960" height="540"
+                   aria-label="Gameplay clip: a colony grows from a lone anthill on the grass to a walled base full of huts, farms and training buildings.">
+              <source src="/assets/video/box-grow.mp4" type="video/mp4">
+            </video>
             <p>Start with a handful of Worker Ants and an Anthill. Gather twigs, leaves and breadcrumbs, then raise huts, farms and walls and advance through four ages, each one opening new buildings and creatures. Hold ground with gates, towers and walls, and keep your workers safe. Repair what breaks.</p>
           </div>
           <div class="card">
             <h3>Command an army</h3>
+            <video class="box-clip loop-clip" muted loop playsinline preload="none" poster="/assets/img/box-army-poster.jpg" width="960" height="540"
+                   aria-label="Gameplay clip: blue and red armies of roaches, beetles, bees and dragonflies clash on a patch of sand.">
+              <source src="/assets/video/box-army.mp4" type="video/mp4">
+            </video>
             <p>Roaches and beetles lead the line. Bees and Dragonflies take to the air. Scorpions and Mantises hit hard. Stick Insects hide in plain sight until the moment to strike, and Butterflies heal the wounded. Along the way you can pay wild rogue camps to join you in the fight.</p>
           </div>
           <div class="card wide">
-            <h3>A story campaign</h3>
-            <p>Follow Archie, a small ant who made himself Captain because somebody had to, and Pip, his oldest friend, who keeps Home Hollow fed and mended. The larder is empty, and Archie can't fill it alone. Win over the meadow's camps one by one: Grit and her scrappy Roaches, Wing-Sergeant Honeysett and the Bees, and every bug who would rather fight beside a small colony than bow to the Queen's court.</p>
-            <p>Together, stop the court's sugar caravans, hold the ford, slip through the Queen's gardens by night, and storm her court at sunset with every friend you've made beside you. Beat the campaign, and any mission can be replayed from the main menu.</p>
+            <video class="box-clip loop-clip" muted loop playsinline preload="none" poster="/assets/img/box-campaign-poster.jpg" width="640" height="360"
+                   aria-label="Gameplay clips from the campaign: Archie wins over Grit's Roach camp, an ambush on a sugar caravan, a fight at the ford, the army on the march, and Archie by lamplight in the gardens at night.">
+              <source src="/assets/video/box-campaign.mp4" type="video/mp4">
+            </video>
+            <div>
+              <h3>A story campaign</h3>
+              <p>Follow Archie, a small ant who made himself Captain because somebody had to, and Pip, his oldest friend, who keeps Home Hollow fed and mended. The larder is empty, and Archie can't fill it alone. Win over the meadow's camps one by one: Grit and her scrappy Roaches, Wing-Sergeant Honeysett and the Bees, and every bug who would rather fight beside a small colony than bow to the Queen's court.</p>
+              <p>Together, stop the court's sugar caravans, hold the ford, slip through the Queen's gardens by night, and storm her court at sunset with every friend you've made beside you. Beat the campaign, and any mission can be replayed from the main menu.</p>
+            </div>
           </div>
           <div class="card">
             <h3>Skirmish on seven maps</h3>
+            <video class="box-clip loop-clip" muted loop playsinline preload="none" poster="/assets/img/box-maps-poster.jpg" width="960" height="540"
+                   aria-label="The seven skirmish maps from above, one after another, each with four walled colonies.">
+              <source src="/assets/video/box-maps.mp4" type="video/mp4">
+            </video>
             <p>Prefer a quieter game? Take on the computer on any of seven maps, from the Hose Crossing, where a giant green hose divides the garden and a brass nozzle drips into the pond, to the Flowerbed. Choose a difficulty, then look back over the match on the score screen and graph.</p>
           </div>
           <div class="card">
             <h3>Made to be comfortable</h3>
+            <video class="box-clip loop-clip" muted loop playsinline preload="none" poster="/assets/img/box-comfort-poster.jpg" width="960" height="540"
+                   aria-label="Gameplay clip: the settings screen turns on colour-blind team colours and changes the graphics quality, then the controls screen shows the keys.">
+              <source src="/assets/video/box-comfort.mp4" type="video/mp4">
+            </video>
             <p>Graphics quality options, colour-blind team colours, re-bindable keys, and a HUD size for small screens.</p>
             <p>All in low-poly art, with an original soundtrack and mumbled bug voices.</p>
           </div>
@@ -117,10 +140,10 @@
       <div class="wrap">
         <h2 id="gallery-title">Pictures from the garden</h2>
         <p class="small" style="color:var(--muted)">Select a picture to open it full size. Renders are made from the game's own models; gameplay clips are from the beta.</p>
-        <button class="btn plain loops-toggle" type="button" id="loops-toggle" aria-pressed="false" hidden>Pause the clips</button>
+        <button class="btn plain loops-toggle" type="button" hidden>Pause the clips</button>
         <ul class="gallery">
           <li><figure>
-            <video class="media-frame gallery-loop" muted loop playsinline preload="metadata"
+            <video class="media-frame loop-clip" muted loop playsinline preload="metadata"
                    poster="/assets/img/loop-battle-poster-1280.jpg" width="1280" height="720"
                    aria-label="Gameplay clip: the blue colony's army, with beetle-pulled catapults, marches up a dirt road from its anthill and clashes with a band of green spear-carrying bugs.">
               <source src="/assets/video/loop-battle-1280.mp4" type="video/mp4">
@@ -150,7 +173,7 @@
             <figcaption>Archie meets a patrol.</figcaption>
           </figure></li>
           <li><figure>
-            <video class="media-frame gallery-loop" muted loop playsinline preload="metadata"
+            <video class="media-frame loop-clip" muted loop playsinline preload="metadata"
                    poster="/assets/img/loop-meadow-poster-1280.jpg" width="1280" height="720"
                    aria-label="Gameplay clip: a crowd of blue and red bugs brawls in a meadow while beetle-pulled catapults wait on either side.">
               <source src="/assets/video/loop-meadow-1280.mp4" type="video/mp4">
@@ -230,18 +253,17 @@
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!reduce) { v.play().catch(function () {}); }
 
-      // Gallery loops: play while on screen, unless the reader asks for reduced motion. One button pauses or plays them all.
-      var loops = Array.prototype.slice.call(document.querySelectorAll(".gallery-loop"));
-      var btn = document.getElementById("loops-toggle");
-      if (!loops.length || !btn) return;
+      // Looping clips: play while on screen, unless the reader asks for reduced motion. Either button pauses or plays them all.
+      var loops = Array.prototype.slice.call(document.querySelectorAll(".loop-clip"));
+      var btns = Array.prototype.slice.call(document.querySelectorAll(".loops-toggle"));
+      if (!loops.length || !btns.length) return;
       var paused = reduce;
       var visible = new Map();
       function sync() {
         loops.forEach(function (l) {
-          if (!paused && visible.get(l) !== false) { l.play().catch(function () {}); } else { l.pause(); }
+          if (!paused && visible.get(l)) { l.play().catch(function () {}); } else { l.pause(); }
         });
-        btn.textContent = paused ? "Play the clips" : "Pause the clips";
-        btn.setAttribute("aria-pressed", paused ? "true" : "false");
+        btns.forEach(function (b) { b.textContent = paused ? "Play the clips" : "Pause the clips"; });
       }
       if ("IntersectionObserver" in window) {
         var io = new IntersectionObserver(function (entries) {
@@ -249,9 +271,13 @@
           sync();
         });
         loops.forEach(function (l) { io.observe(l); });
+      } else {
+        loops.forEach(function (l) { visible.set(l, true); });
       }
-      btn.hidden = false;
-      btn.addEventListener("click", function () { paused = !paused; sync(); });
+      btns.forEach(function (b) {
+        b.hidden = false;
+        b.addEventListener("click", function () { paused = !paused; sync(); });
+      });
       sync();
     })();
   </script>

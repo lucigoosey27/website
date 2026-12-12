@@ -154,6 +154,8 @@ The Tiny Conquerors page keeps its own look: `site.css`, Fredoka and its own sha
 
 ### Images and video
 
+The five clips in the Tiny Conquerors page's boxes (`assets/video/box-*.mp4`) are made by `tools/encode_box_clips.py` from the same captures as the itch.io page's GIFs; the two steps are at the top of the script.
+
 The colony clip on the game page is `assets/video/colony-trailer-1280.mp4` (with sound; it autoplays muted). To replace it with a new finished MP4, run `tools/encode_clip_with_sound.py` with Blender (the command is at the top of the script), then save a 1280x720 still as `assets/img/colony-trailer-poster-1280.jpg` (plus `.webp` and `.avif`). For a folder of frames with no sound, use `tools/encode_video.py`.
 
 
