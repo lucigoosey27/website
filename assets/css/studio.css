@@ -1,0 +1,257 @@
+/* Rubbish Games: studio styles, from the Brand Style Sheet (Dec 2026). Mobile first; no framework.
+   Used by every page except /tiny-conquerors/, which keeps its own look in site.css.
+
+   Type:    headings    Darumadrop One, lowercase
+            subheadings Silkscreen, uppercase
+            body        Jost Regular, sentence case
+            buttons     Jost Medium, uppercase
+   The case is set here, so the HTML keeps normal capitals (better for screen readers and search). */
+
+@font-face {
+  font-family: "Darumadrop One";
+  src: url("../fonts/DarumadropOne-Regular.ttf") format("truetype");
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Silkscreen";
+  src: url("../fonts/Silkscreen-Regular.ttf") format("truetype");
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/Jost-Regular.ttf") format("truetype");
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/Jost-Medium.ttf") format("truetype");
+  font-weight: 500; font-display: swap;
+}
+
+:root {
+  --violet: #bd97ef;     /* Violet like the colour */
+  --green: #2c412e;      /* Fairlady green: text, outlines, footer */
+  --cream: #f9f7f9;      /* Cream */
+  --brown: #3a1b05;      /* Choccy Bear Brown */
+  --green-ant: #beedc8;  /* Green ant */
+  --lilac: #d2bfef;      /* Lilac accent */
+  --sky: #beeaed;        /* Sky accent */
+  --ant: #94e0a3;        /* Ant accent */
+
+  --head: "Darumadrop One", "Trebuchet MS", system-ui, sans-serif;
+  --sub: "Silkscreen", "Courier New", monospace;
+  --body: "Jost", "Century Gothic", system-ui, sans-serif;
+  --wrap: 1120px;
+
+  /* Stepped corners, like the pixels in the logo: four hard shadows make an outline with the corners missing. */
+  --px: 4px;
+  --pixel-outline: 0 calc(-1 * var(--px)) 0 0 var(--green), 0 var(--px) 0 0 var(--green),
+                   calc(-1 * var(--px)) 0 0 0 var(--green), var(--px) 0 0 0 var(--green);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--green);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+img, video { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4 { font-weight: 400; margin: 0 0 .5em; text-wrap: balance; }
+h1, h2 { font-family: var(--head); text-transform: lowercase; line-height: 1.15; }
+h1 { font-size: clamp(2.5rem, 7vw, 4rem); }
+h2 { font-size: clamp(1.9rem, 5vw, 2.75rem); }
+/* Silkscreen is drawn on an 8px grid, so it's sharpest at multiples of 8px. */
+h3 { font-family: var(--sub); text-transform: uppercase; font-size: 1.5rem; line-height: 1.25; }
+h4 { font-weight: 500; font-size: 1.25rem; line-height: 1.3; margin-bottom: .25em; }
+p { margin: 0 0 1em; }
+p + h2, ul + h2 { margin-top: 1.4em; }
+p + h3, ul + h3 { margin-top: 1.4em; }
+strong, dt { font-weight: 500; }
+code { overflow-wrap: anywhere; }
+
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 2px; text-decoration-color: var(--violet); }
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible { outline: 3px solid var(--green); outline-offset: 7px; }
+.site-footer :focus-visible { outline-color: var(--green-ant); outline-offset: 3px; }
+a:not(.btn):focus-visible { outline-offset: 3px; }
+
+.wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+.narrow { max-width: 68ch; }
+/* Reading-width text still starts at the page's left edge, in line with the logo. */
+.wrap.narrow { max-width: none; }
+.wrap.narrow > * { max-width: 68ch; }
+.centred { text-align: center; }
+.centred > * { margin-inline: auto; }
+.small { font-size: 1rem; }
+.lede { font-size: 1.3rem; line-height: 1.5; max-width: 56ch; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -5rem; z-index: 10;
+  background: var(--green); color: var(--cream); padding: .6rem 1rem;
+  font-weight: 500; text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Header ---------- */
+
+.site-header { background: var(--cream); border-bottom: var(--px) solid var(--green); }
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .75rem 1.5rem; padding-block: .9rem;
+}
+.studio-mark { display: inline-block; }
+.site-header .studio-mark img { width: 148px; }
+.site-footer .studio-mark img { width: 190px; }
+
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; margin-inline-start: -.4rem; }
+.site-nav a {
+  display: block; padding: .6rem .4rem;  /* all five fit on one line on a 360px phone */
+  font-weight: 500; font-size: .9rem; text-transform: uppercase; text-decoration: none;
+}
+.site-nav a:hover { background: var(--lilac); }
+.site-nav a[aria-current] { background: var(--violet); }
+
+/* ---------- Buttons ---------- */
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1.6rem 0 .5rem var(--px); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .25rem .6rem;
+  min-height: 48px; padding: .5rem 1.3rem; margin-block: var(--px);
+  font-family: var(--body); font-weight: 500; font-size: 1.05rem; line-height: 1.3;
+  text-transform: uppercase; letter-spacing: .03em; text-decoration: none;
+  color: var(--green); background: var(--violet);
+  box-shadow: var(--pixel-outline);
+  transition: background-color .12s ease;
+}
+.btn:hover { background: var(--green); color: var(--cream); }
+.btn.leaf { background: var(--ant); }
+.btn.plain { background: var(--cream); }
+/* The brand marks in these two are black, so they stay on a light fill when hovered. */
+.btn.leaf:hover { background: var(--green-ant); color: var(--green); text-decoration: underline; text-decoration-color: currentColor; }
+.btn.plain:has(.btn-icon):hover { background: var(--lilac); color: var(--green); }
+/* Official brand marks: shown unaltered (Discord: black symbol from discord.com/branding). */
+.btn-icon { width: 1.35em; height: auto; flex: none; }
+.btn .small { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.btn .soon { font-size: .85rem; padding: .05rem .45rem; background: var(--green); color: var(--cream); }
+.btn:hover .soon { background: var(--cream); color: var(--green); }
+.card > .btn { margin-left: var(--px); }
+
+/* Centred pages (404) */
+.centred .btn-row { justify-content: center; margin-inline: auto; }
+
+/* ---------- Sections ---------- */
+
+.section { padding-block: clamp(3rem, 8vw, 5.5rem); }
+.section.violet { background: var(--violet); }
+.section.alt { background: var(--green-ant); }
+.section.honey { background: var(--lilac); }
+.section.sky { background: var(--sky); }
+/* Violet underlines don't show on the coloured bands. */
+:is(.violet, .alt, .honey, .sky, .notice) a { text-decoration-color: currentColor; }
+
+.split { display: grid; gap: 2.5rem; align-items: center; }
+
+.card { background: #fff; box-shadow: var(--pixel-outline); padding: 1.5rem; margin: var(--px); }
+.card > :last-child { margin-bottom: 0; }
+.card h2 { font-size: 2rem; }
+.card-stack { display: grid; gap: 2rem; margin-top: 1rem; }
+
+.features { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.features li { padding-left: 2rem; position: relative; }
+.features li::before {
+  content: ""; position: absolute; left: var(--px); top: .48em; width: 12px; height: 12px;
+  background: var(--violet); box-shadow: var(--pixel-outline);
+}
+
+.notice { background: var(--lilac); padding: 1rem 1.25rem; }
+
+/* ---------- Home ---------- */
+
+.studio-hero { background: var(--violet); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.studio-hero .split { gap: 2rem; }
+.studio-hero h1 { margin: 0; }
+.studio-hero h1 img { width: min(64vw, 380px); margin-inline: auto; }
+.studio-hero-tag { font-family: var(--sub); text-transform: uppercase; font-size: 1.5rem; line-height: 1.35; margin-bottom: .8em; text-wrap: balance; }
+.studio-hero .btn { background: var(--green-ant); }
+.studio-hero .btn:hover { background: var(--green); }
+.studio-hero .btn.leaf { background: var(--cream); }
+.studio-hero .btn.leaf:hover { background: var(--lilac); }
+
+.brandmark { margin: 0 auto; width: min(52vw, 290px); }
+
+/* ---------- Games list ---------- */
+
+.game-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 2.5rem; }
+.game-card { display: grid; gap: 1.5rem; }
+.game-card-art { position: relative; display: block; }
+.game-card-art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.game-card-art img.game-card-logo {
+  position: absolute; top: 5%; left: 50%; transform: translateX(-50%);
+  width: 50%; aspect-ratio: auto; object-fit: contain;
+  filter: drop-shadow(0 4px 0 rgba(59, 36, 23, .35));
+}
+.game-card :is(h2, h3) { font-family: var(--head); text-transform: lowercase; font-size: clamp(1.9rem, 5vw, 2.75rem); line-height: 1.15; }
+.game-card :is(h2, h3) a { text-decoration: none; }
+.game-card :is(h2, h3) a:hover { text-decoration: underline; }
+.tags { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tags li { font-family: var(--sub); text-transform: uppercase; font-size: 1rem; line-height: 1.3; background: var(--green-ant); padding: .25rem .6rem; }
+
+/* ---------- Press kits ---------- */
+
+.kit-list { list-style: none; margin: 1rem 0 0 var(--px); padding: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.kit-eyebrow { font-weight: 500; margin-bottom: .2rem; }
+.press-kit { scroll-margin-top: 1rem; }
+
+.facts { display: grid; gap: 0 1.25rem; margin: 0; }
+.facts dd { margin: 0 0 .7rem; overflow-wrap: anywhere; }
+
+.gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+.gallery figure { margin: var(--px); }
+.gallery a { display: block; }
+.gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; box-shadow: var(--pixel-outline); }
+.gallery figcaption { font-size: 1rem; margin-top: .9rem; }
+
+/* ---------- Footer ---------- */
+
+.site-footer { background: var(--green); color: var(--cream); padding-block: 3rem; }
+.site-footer a { color: var(--green-ant); text-decoration-color: transparent; }
+.site-footer a:hover { text-decoration-color: currentColor; }
+.footer-grid { display: grid; gap: 2rem; }
+.footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.social-link { display: inline-flex; align-items: center; gap: .55rem; }
+.social-link img { width: 1.15em; height: auto; flex: none; }
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 480px) {
+  .facts { grid-template-columns: max-content 1fr; gap: .4rem 1.5rem; }
+  .facts dd { margin: 0; }
+}
+
+@media (min-width: 720px) {
+  .site-nav ul { margin-inline-start: 0; gap: .25rem; }
+  .site-nav a { padding: .5rem .65rem; font-size: 1rem; letter-spacing: .03em; }
+  .game-card { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2rem; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .split { grid-template-columns: 1.3fr 1fr; gap: 3.5rem; }
+  .split.even { grid-template-columns: 1fr 1fr; align-items: stretch; gap: 2rem; }
+  .studio-hero .split { grid-template-columns: 1fr 1.1fr; gap: 3.5rem; }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media (forced-colors: active) {
+  .btn, .card { border: 2px solid ButtonText; }
+}

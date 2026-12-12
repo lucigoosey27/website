@@ -12,9 +12,11 @@ contact/                 Contact and support
 privacy/                 Privacy policy (draft: the studio to review)
 terms/                   Terms of use (draft: the studio to review)
 404.html                 "Page not found" (GitHub Pages serves it automatically)
-assets/css/site.css      All the styles
-assets/fonts/            Fredoka (SIL Open Font License; the licence file is next to the fonts)
+assets/css/studio.css    The studio's styles (every page except tiny-conquerors/)
+assets/css/site.css      The Tiny Conquerors page's own styles
+assets/fonts/            Darumadrop One, Silkscreen and Jost (studio), Fredoka (Tiny Conquerors), each with its licence
 assets/img/              Optimised images (AVIF, WebP and JPEG/PNG)
+assets/img/studio/       The studio logos, tab icons and share card
 assets/video/            The 12 s colony clip with sound (720p, starts muted)
 CNAME                    The custom domain: rubbishgames.com.au
 .nojekyll                Tells GitHub Pages to serve the files as they are
@@ -132,12 +134,17 @@ Sign in where you bought rubbishgames.com.au and open its DNS settings. Delete a
 
 Edit the files, then commit and push (GitHub Desktop: **Commit to main**, then **Push origin**). GitHub Pages republishes in a minute or two.
 
-### When the studio logo arrives
+### Studio branding
 
-1. Save it as `assets/img/studio-logo.svg` (or a PNG at about 3 times the display height, e.g. 132 pixels tall).
-2. In every page, look for the comment `STUDIO LOGO SLOT`. Inside the `<a class="studio-mark" ...>` that follows it, replace the two `<span>`s with:
-   `<img src="/assets/img/studio-logo.svg" alt="Rubbish Games" width="..." height="44">`
-3. The header shows it 44 pixels tall (change `.studio-mark img` in `site.css` to adjust). The footer is dark brown, so a light version of the logo may be needed there.
+The studio pages follow the Brand Style Sheet in `..\Rubbish Games Branding`. The colours and fonts are at the top of `assets/css/studio.css`. It also sets the case (headings lowercase, subheadings and buttons uppercase), so write the HTML with normal capitals.
+
+If the logos or fonts change, run this again (Python with Pillow); it copies them in and remakes the tab icons and share card:
+
+```powershell
+python tools/build_branding.py "..\Rubbish Games Branding"
+```
+
+The Tiny Conquerors page keeps its own look: `site.css`, Fredoka, and its own icons (`favicon.png`, `apple-touch-icon.png`) and share card (`assets/img/og-card.jpg`).
 
 ### When the Steam page is live
 
@@ -154,4 +161,9 @@ The colony clip on the game page is `assets/video/colony-trailer-1280.mp4` (with
 
 ## Fonts
 
-Fredoka, © 2016 The Fredoka Project Authors, under the SIL Open Font License 1.1 (`assets/fonts/OFL_Fredoka.txt`). Used unmodified.
+All are under the SIL Open Font License 1.1 and used unmodified. The licences are in `assets/fonts/`.
+
+- Darumadrop One, © 2020 The Darumadrop One Project Authors
+- Silkscreen, © 2001 The Silkscreen Project Authors
+- Jost, © 2020 The Jost Project Authors
+- Fredoka, © 2016 The Fredoka Project Authors (Tiny Conquerors page only)
