@@ -143,6 +143,12 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--soil); color: #fff;
 }
 
+/* Not available yet: grey, and not a link. */
+.btn.soon-off, .btn.soon-off:hover, .btn.soon-off:active {
+  background: #e4e0d8; color: #665e57; border-color: #a39b92; box-shadow: none; transform: none; cursor: not-allowed;
+}
+.btn.soon-off .soon { background: #665e57; }
+
 /* ---------- Hero ---------- */
 
 .hero { position: relative; border-bottom: var(--outline); background: #9cc9ec; }

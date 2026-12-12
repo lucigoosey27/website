@@ -136,14 +136,21 @@ a:not(.btn):focus-visible { outline-offset: 3px; }
 .btn.leaf { background: var(--ant); }
 .btn.plain { background: var(--cream); }
 .btn.plain:hover { background: var(--green); }  /* .btn.plain alone would beat .btn:hover and leave cream text on cream */
-/* The brand marks in these two are black, so they stay on a light fill when hovered. */
+/* The brand marks are black, so their buttons stay on a light fill when hovered. */
 .btn.leaf:hover { background: var(--green-ant); color: var(--green); text-decoration: underline; text-decoration-color: currentColor; }
-.btn.plain:has(.btn-icon):hover { background: var(--lilac); color: var(--green); }
+.btn:not(.leaf):has(img.btn-icon):hover { background: var(--lilac); color: var(--green); }
 /* Official brand marks: shown unaltered (Discord: black symbol from discord.com/branding). */
 .btn-icon { width: 1.35em; height: auto; flex: none; }
 .btn .small { text-transform: none; letter-spacing: 0; font-weight: 400; }
 .btn .soon { font-size: .85rem; padding: .05rem .45rem; background: var(--green); color: var(--cream); }
 .btn:hover .soon { background: var(--cream); color: var(--green); }
+.btn .as-is { text-transform: none; }  /* itch.io asks for its name in lowercase */
+/* Not available yet: grey, and not a link. */
+.btn.soon-off, .btn.soon-off:hover {
+  background: #e6e5e6; color: #5c645d; cursor: not-allowed;
+  box-shadow: 0 -4px 0 0 #a5aaa6, 0 4px 0 0 #a5aaa6, -4px 0 0 0 #a5aaa6, 4px 0 0 0 #a5aaa6;
+}
+.btn.soon-off .soon, .btn.soon-off:hover .soon { background: #5c645d; color: #fff; }
 .card > .btn { margin-left: var(--px); }
 
 /* Centred pages (404) */

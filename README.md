@@ -148,8 +148,8 @@ The Tiny Conquerors page keeps its own look: `site.css`, Fredoka and its own sha
 
 ### When the Steam page is live
 
-1. In `index.html`, `games/index.html` and `tiny-conquerors/index.html`, find the **Wishlist on Steam** buttons and change their `href` to the store link (`https://store.steampowered.com/app/APP-ID/`).
-2. Delete the `<span class="soon">soon</span>` inside each, and the "The Steam page isn't up yet" notice on the game page.
+1. In `index.html`, `games/index.html` and `tiny-conquerors/index.html`, find the greyed-out **Wishlist on Steam** buttons (`soon-off`) and replace each whole `<span ...>...</span>` with `<a class="btn" href="https://store.steampowered.com/app/APP-ID/" rel="noopener">Wishlist on Steam</a>`.
+2. Move it ahead of the itch.io button if Steam should come first again, and delete the "The Steam page isn't up yet" notice on the game page.
 3. Keep the Steam button text-only: Valve's branding rules say the Steam logo must stand alone, not combined with words (PLAN.md section 4). The Discord buttons already carry Discord's official symbol, unaltered.
 
 ### Images and video
