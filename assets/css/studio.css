@@ -135,6 +135,7 @@ a:not(.btn):focus-visible { outline-offset: 3px; }
 .btn:hover { background: var(--green); color: var(--cream); }
 .btn.leaf { background: var(--ant); }
 .btn.plain { background: var(--cream); }
+.btn.plain:hover { background: var(--green); }  /* .btn.plain alone would beat .btn:hover and leave cream text on cream */
 /* The brand marks in these two are black, so they stay on a light fill when hovered. */
 .btn.leaf:hover { background: var(--green-ant); color: var(--green); text-decoration: underline; text-decoration-color: currentColor; }
 .btn.plain:has(.btn-icon):hover { background: var(--lilac); color: var(--green); }

@@ -191,6 +191,10 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .features strong { font-family: var(--head); font-weight: 600; color: var(--soil); }
 
+/* What's in the colony */
+.colony-grid { display: grid; gap: 1.5rem; }
+.colony-grid p:last-child { margin-bottom: .25rem; }
+
 /* Gallery */
 .gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .gallery figure { margin: 0; }
@@ -269,6 +273,8 @@ a:hover { text-decoration-thickness: 2px; }
   .site-nav ul { margin-left: 0; gap: .25rem; }
   .site-nav a { padding: .5rem .65rem; font-size: 1rem; letter-spacing: .03em; }
   .game-card { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 1.25rem; }
+  .colony-grid { grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+  .colony-grid .wide { grid-column: 1 / -1; padding: 1.5rem 1.75rem; }
   .gallery { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
   .split { grid-template-columns: 1.2fr 1fr; gap: 3rem; }
   .split.flip > :first-child { order: 2; }
