@@ -144,7 +144,7 @@ If the logos or fonts change, run this again (Python with Pillow); it copies the
 python tools/build_branding.py "..\Rubbish Games Branding"
 ```
 
-The Tiny Conquerors page keeps its own look: `site.css`, Fredoka, and its own icons (`favicon.png`, `apple-touch-icon.png`) and share card (`assets/img/og-card.jpg`).
+The Tiny Conquerors page keeps its own look: `site.css`, Fredoka and its own share card (`assets/img/og-card.jpg`). Only its header and footer follow the studio: the same logo, menu, colours and Jost. If you change the header or footer in `studio.css`, make the same change in `site.css`.
 
 ### When the Steam page is live
 
