@@ -13,6 +13,8 @@ src, out = argv[0], argv[1]
 scene = bpy.context.scene
 se = scene.sequence_editor_create()
 coll = se.strips if hasattr(se, "strips") else se.sequences
+# Keep the clip's own colours: Blender's default (AgX) makes them duller.
+scene.view_settings.view_transform = "Standard"
 scene.render.fps = 60
 scene.render.fps_base = 1
 mv = coll.new_movie(name="mv", filepath=src, channel=1, frame_start=1)
