@@ -17,7 +17,7 @@ assets/css/site.css      The Tiny Conquerors page's own styles
 assets/fonts/            Darumadrop One, Silkscreen and Jost (studio), Fredoka (Tiny Conquerors), each with its licence
 assets/img/              Optimised images (AVIF, WebP and JPEG/PNG)
 assets/img/studio/       The studio logos, tab icons and share card
-assets/video/            The 12 s colony clip with sound (720p, starts muted)
+assets/video/            The short looping gameplay clips (no sound)
 CNAME                    The custom domain: rubbishgames.com.au
 .nojekyll                Tells GitHub Pages to serve the files as they are
 tools/                   One-off scripts that made the images and video (not needed to run the site)
@@ -158,7 +158,7 @@ The press page has words only, and pictures don't link to bigger copies (the stu
 
 The five clips in the Tiny Conquerors page's boxes (`assets/video/box-*.mp4`) are made by `tools/encode_box_clips.py` from the same captures as the itch.io page's GIFs; the two steps are at the top of the script.
 
-The colony clip on the game page is `assets/video/colony-trailer-1280.mp4` (with sound; it autoplays muted), made from `..\TinyConquerors_Media\Trailers\endshot_landscape_card_nowishlist.mp4`. The version that says "Wishlist now" is `endshot_landscape_card.mp4` in the same folder, for when the game can be wishlisted. To replace it with a new finished MP4, run `tools/encode_clip_with_sound.py` with Blender (the command is at the top of the script), then save a 1280x720 still as `assets/img/colony-trailer-poster-1280.jpg`. For a folder of frames with no sound, use `tools/encode_video.py`.
+The Tiny Conquerors page has no trailer for now (taken down 14 Dec 2026): the landscape one ends with the Steam logo, which stays off the site until the game is on Steam. A picture from the same shot, `assets/img/colony-sunset-*` (no logos), sits in its place. To put a trailer back, run `tools/encode_clip_with_sound.py` with Blender on the finished MP4 (the command is at the top of the script). The old markup, clip and poster are in git at 6f73f64; the original films are in `..\TinyConquerors_Media\Trailers`. For a folder of frames with no sound, use `tools/encode_video.py`.
 
 
 `tools/build_images.py` (Python with Pillow) and `tools/encode_video.py` (run by Blender) made the files in `assets/`. They read the art in `..\TinyConquerors_Art` and never change it.

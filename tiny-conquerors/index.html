@@ -20,6 +20,31 @@
   <link rel="apple-touch-icon" href="/assets/img/studio/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/Fredoka-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <!-- Facts for search engines. Plain data, not a script that runs. Keep it in step with the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Tiny Conquerors",
+    "url": "https://rubbishgames.com.au/tiny-conquerors/",
+    "description": "Tiny Conquerors is a low-poly real-time strategy game about bugs, played at the scale of a garden. Your colony is hungry, and the only way out is to build and fight.",
+    "image": "https://rubbishgames.com.au/assets/img/og-card.jpg",
+    "genre": "Real-time strategy",
+    "gamePlatform": "PC (Windows)",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://rubbishgames.com.au/#organization",
+      "name": "Rubbish Games",
+      "url": "https://rubbishgames.com.au/"
+    },
+    "publisher": {
+      "@id": "https://rubbishgames.com.au/#organization"
+    },
+    "sameAs": [
+      "https://rubbishgamesstudio.itch.io/tiny-conquerors"
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -71,14 +96,17 @@
             <span class="btn soon-off" role="link" aria-disabled="true">Wishlist on Steam <span class="soon">soon</span></span>
           </div>
           <p class="notice small" id="steam-soon" style="margin-top:1.25rem">The Steam page isn't up yet. Follow us on itch.io or join the Discord to hear when it goes live.</p>
+          <p class="small" style="margin-top:1.25rem">The original student version of Tiny Conquerors, made by a team of five, won the <a href="https://www.torrens.edu.au/stories/blog/design/games-students-win-technical-excellence-award-for-tiny-conquerors" rel="noopener">Technical Excellence Award</a> at the UTS Games Week 2026 Student Games Showcase.</p>
         </div>
-        <figure class="video-wrap" style="margin:0">
-          <video class="media-frame" id="colony-video" controls controlslist="nodownload" muted loop playsinline preload="metadata"
-                 poster="/assets/img/colony-trailer-poster-1280.jpg" width="1280" height="720"
-                 aria-describedby="video-desc">
-            <source src="/assets/video/colony-trailer-1280.mp4" type="video/mp4">
-          </video>
-          <figcaption id="video-desc" class="small" style="margin-top:.6rem;color:var(--muted)">A 12-second look at the colony at dusk: Archie walks out along a dirt lane with blue worker ants, under the game's logo: Coming 2027, with the Steam and itch.io logos. It starts muted: turn the sound on in the controls.</figcaption>
+        <!-- The 12-second trailer sat here until 14 Dec 2026: see "Images and video" in README.md -->
+        <figure style="margin:0">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/colony-sunset-800.avif 800w, /assets/img/colony-sunset-1280.avif 1280w" sizes="(min-width: 720px) 45vw, 100vw">
+            <source type="image/webp" srcset="/assets/img/colony-sunset-800.webp 800w, /assets/img/colony-sunset-1280.webp 1280w" sizes="(min-width: 720px) 45vw, 100vw">
+            <img class="media-frame" src="/assets/img/colony-sunset-800.jpg" width="800" height="450"
+                 alt="Archie leads blue worker ants out along a dirt lane from their walled colony, under a lilac sky.">
+          </picture>
+          <figcaption class="small" style="margin-top:.6rem;color:var(--muted)">Archie and the workers head out from the colony.</figcaption>
         </figure>
       </div>
     </section>
@@ -246,12 +274,8 @@
       });
     });
 
-    // Autoplay the colony clip muted (browsers block autoplay with sound), except for readers who ask for reduced motion.
     (function () {
-      var v = document.getElementById("colony-video");
-      if (!v) return;
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!reduce) { v.play().catch(function () {}); }
 
       // Looping clips: play while on screen, unless the reader asks for reduced motion. Either button pauses or plays them all.
       var loops = Array.prototype.slice.call(document.querySelectorAll(".loop-clip"));
