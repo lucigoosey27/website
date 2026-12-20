@@ -98,15 +98,18 @@
           <p class="notice small" id="steam-soon" style="margin-top:1.25rem">The Steam page isn't up yet. Follow us on itch.io or join the Discord to hear when it goes live.</p>
           <p class="small" style="margin-top:1.25rem">The original student version of Tiny Conquerors, made by a team of five, won the <a href="https://www.torrens.edu.au/stories/blog/design/games-students-win-technical-excellence-award-for-tiny-conquerors" rel="noopener">Technical Excellence Award</a> at the UTS Games Week 2026 Student Games Showcase.</p>
         </div>
-        <!-- The 12-second trailer sat here until 14 Dec 2026: see "Images and video" in README.md -->
+        <!-- Campaign trailer on YouTube. Nothing loads from YouTube until the visitor presses play: see "Images and video" in README.md -->
         <figure style="margin:0">
-          <picture>
-            <source type="image/avif" srcset="/assets/img/colony-sunset-800.avif 800w, /assets/img/colony-sunset-1280.avif 1280w" sizes="(min-width: 720px) 45vw, 100vw">
-            <source type="image/webp" srcset="/assets/img/colony-sunset-800.webp 800w, /assets/img/colony-sunset-1280.webp 1280w" sizes="(min-width: 720px) 45vw, 100vw">
-            <img class="media-frame" src="/assets/img/colony-sunset-800.jpg" width="800" height="450"
-                 alt="Archie leads blue worker ants out along a dirt lane from their walled colony, under a lilac sky.">
-          </picture>
-          <figcaption class="small" style="margin-top:.6rem;color:var(--muted)">Archie and the workers head out from the colony.</figcaption>
+          <div class="yt-embed" data-yt-id="BVAbtmMrgmQ" data-yt-title="Tiny Conquerors campaign trailer">
+            <picture>
+              <source type="image/avif" srcset="/assets/img/colony-sunset-800.avif 800w, /assets/img/colony-sunset-1280.avif 1280w" sizes="(min-width: 720px) 45vw, 100vw">
+              <source type="image/webp" srcset="/assets/img/colony-sunset-800.webp 800w, /assets/img/colony-sunset-1280.webp 1280w" sizes="(min-width: 720px) 45vw, 100vw">
+              <img src="/assets/img/colony-sunset-800.jpg" width="800" height="450"
+                   alt="Archie leads blue worker ants out along a dirt lane from their walled colony, under a lilac sky.">
+            </picture>
+            <button type="button" class="yt-play" hidden><span class="yt-play-icon" aria-hidden="true"></span><span class="visually-hidden">Play the </span>Tiny Conquerors campaign trailer</button>
+          </div>
+          <figcaption class="small" style="margin-top:.6rem;color:var(--muted)">The campaign trailer. Pressing play loads the video from YouTube. <a href="https://www.youtube.com/watch?v=BVAbtmMrgmQ" rel="noopener">Watch on YouTube</a></figcaption>
         </figure>
       </div>
     </section>
@@ -271,6 +274,22 @@
     ["contextmenu", "dragstart"].forEach(function (type) {
       document.addEventListener(type, function (e) {
         if (e.target.closest("main img, main video") && !e.target.closest("a")) { e.preventDefault(); }
+      });
+    });
+
+    // Campaign trailer: the YouTube player (privacy-enhanced mode) only loads when the visitor presses play.
+    Array.prototype.forEach.call(document.querySelectorAll(".yt-embed"), function (box) {
+      var btn = box.querySelector(".yt-play");
+      btn.hidden = false;
+      btn.addEventListener("click", function () {
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.ytId + "?autoplay=1&rel=0";
+        f.title = box.dataset.ytTitle;
+        f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        f.allowFullscreen = true;
+        box.replaceChildren(f);
+        f.focus();
       });
     });
 
