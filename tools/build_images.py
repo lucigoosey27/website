@@ -15,7 +15,6 @@ ART = SITE.parent / "TinyConquerors_Art"
 R4K = ART / "marketing" / "renders" / "4k"
 SHOTS = ART / "marketing" / "screenshots"
 LOGO = ART / "Tiny Conquerors Logo" / "Tiny Conquerors Logo" / "PNG"
-END = ART / "marketing" / "endshot" / "_v1"
 OUT = SITE / "assets" / "img"
 OUT.mkdir(parents=True, exist_ok=True)
 
